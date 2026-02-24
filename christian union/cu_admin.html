@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CU Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #27ae60 0%, #219955 100%);
+            background-image: url('images/pp.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+        
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .login-logo {
+            font-size: 64px;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+        
+        .login-box h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .login-box p {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        
+        .login-form {
+            text-align: left;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .login-form input:focus {
+            outline: none;
+            border-color: #27ae60;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #219955 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.2);
+        }
+        
+        .login-error {
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .info-text {
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .info-text a {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Dashboard */
+        .dashboard-container {
+            display: none;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-left h1 {
+            color: #2c3e50;
+            font-size: 24px;
+        }
+        
+        .header-left p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #2c3e50;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #27ae60;
+            border-bottom: 3px solid #27ae60;
+        }
+        
+        .tab-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #27ae60 0%, #219955 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: bold;
+        }
+        
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chart-box h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .chart {
+            height: 200px;
+            position: relative;
+        }
+        
+        .bar {
+            background: linear-gradient(135deg, #27ae60 0%, #219955 100%);
+            margin: 5px 0;
+            border-radius: 3px;
+            transition: width 1s ease-out;
+        }
+        
+        .bar-label {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .members-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .members-table th,
+        .members-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .members-table th {
+            background: linear-gradient(135deg, #27ae60 0%, #219955 100%);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .members-table tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .export-btn {
+            background: #3498db;
+            margin-top: 20px;
+        }
+        
+        .export-btn:hover {
+            background: #2980b9;
+        }
+        
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .clear-data {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .clear-data:hover {
+            background: #c0392b;
+        }
+        
+        .backup-data {
+            background: #3498db;
+            color: white;
+        }
+        
+        .backup-data:hover {
+            background: #2980b9;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-box">
+            <div class="login-logo">✝️</div>
+            <h1>CU Admin Dashboard</h1>
+            <p>Secure Administrator Access</p>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter admin username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                
+                <button type="submit" class="login-btn">Access Dashboard</button>
+            </form>
+            
+            <div class="login-error" id="loginError">
+                ❌ Invalid username or password. Please try again.
+            </div>
+            
+            <div class="info-text">
+                <p style="margin-top: 10px;"><a href="cu_registration.html">← Member Registration</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dashboard -->
+    <div class="dashboard-container" id="dashboardContainer">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="header-left">
+                    <h1>✝️ SEKU Christian Union Dashboard</h1>
+                    <p>Welcome, <span id="adminName">Administrator</span> | Last Updated: <span id="lastUpdated">-</span></p>
+                </div>
+                <div>
+                    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+                </div>
+            </div>
+            
+            <!-- Admin Controls -->
+            <div class="admin-controls">
+                <button class="admin-btn backup-data" onclick="backupData()">
+                    💾 Backup Data
+                </button>
+                <button class="admin-btn" onclick="exportData()" style="background: #27ae60;">
+                    📊 Export to Excel
+                </button>
+                <button class="admin-btn" onclick="refreshData()" style="background: #3498db;">
+                    🔄 Refresh
+                </button>
+                <button class="admin-btn" onclick="printReport()" style="background: #9b59b6;">
+                    🖨️ Print
+                </button>
+                <button class="admin-btn clear-data" onclick="clearAllData()">
+                    🗑️ Clear All
+                </button>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+                <button class="tab" onclick="switchTab('members')">👥 Members List</button>
+                <button class="tab" onclick="switchTab('settings')">⚙️ Admin Settings</button>
+            </div>
+            
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="header">
+                    <h2>📊 CU Membership Analytics</h2>
+                    <p>Christian Union Statistics Overview</p>
+                </div>
+                
+                <!-- Main Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Members</h3>
+                        <div class="number" id="totalMembers">0</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>Male</h3>
+                        <div class="number" id="maleMembers">0</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>Female</h3>
+                        <div class="number" id="femaleMembers">0</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>Active Depts</h3>
+                        <div class="number" id="activeDepartments">0</div>
+                    </div>
+                </div>
+                
+                <!-- Year Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Year 1</h3>
+                        <div class="number" id="year1">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Year 2</h3>
+                        <div class="number" id="year2">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Year 3</h3>
+                        <div class="number" id="year3">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Year 4</h3>
+                        <div class="number" id="year4">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Year 5</h3>
+                        <div class="number" id="year5">0</div>
+                    </div>
+                </div>
+                
+                <!-- Department Statistics -->
+                <h3 style="margin-bottom: 15px; color: #2c3e50;">Department Breakdown</h3>
+                <div class="stats-grid">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #3498db, #2980b9);">
+                        <h3>SWEM</h3>
+                        <div class="number" id="swem">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                        <h3>Choir</h3>
+                        <div class="number" id="choir">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #f39c12, #e67e22);">
+                        <h3>ICT</h3>
+                        <div class="number" id="ict">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">
+                        <h3>Intercessory</h3>
+                        <div class="number" id="intercessory">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #1abc9c, #16a085);">
+                        <h3>Discipleship</h3>
+                        <div class="number" id="discipleship">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #e67e22, #d35400);">
+                        <h3>Music</h3>
+                        <div class="number" id="music">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+                        <h3>Mission</h3>
+                        <div class="number" id="mission">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #95a5a6, #7f8c8d);">
+                        <h3>Off-Campus</h3>
+                        <div class="number" id="offCampus">0</div>
+                    </div>
+                </div>
+                
+                <!-- Charts -->
+                <div class="charts-container">
+                    <div class="chart-box">
+                        <h3>Gender Distribution</h3>
+                        <div class="chart" id="genderChart"></div>
+                    </div>
+                    <div class="chart-box">
+                        <h3>Top 5 Departments</h3>
+                        <div class="chart" id="deptChart"></div>
+                    </div>
+                    <div class="chart-box">
+                        <h3>Year Distribution</h3>
+                        <div class="chart" id="yearChart"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Members List Tab -->
+            <div id="members" class="tab-content">
+                <div class="header">
+                    <h2>👥 Registered CU Members</h2>
+                    <p>Complete list of all registered members</p>
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table class="members-table">
+                        <thead>
+                            <tr>
+                                <th>S/NO</th>
+                                <th>Name</th>
+                                <th>Gender</th>
+                                <th>Department</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Completion Year</th>
+                                <th>Registered</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersList">
+                            <!-- Members will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn export-btn" onclick="exportData()" style="flex: 1;">
+                        📊 Export to Excel
+                    </button>
+                    <button class="btn" onclick="window.print()" style="flex: 1; background: #9b59b6;">
+                        🖨️ Print List
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Admin Settings Tab -->
+            <div id="settings" class="tab-content">
+                <div class="header">
+                    <h2>⚙️ Admin Settings</h2>
+                    <p>Manage system settings and credentials</p>
+                </div>
+                
+                <div class="form-group">
+                    <h3>Change Admin Password</h3>
+                    <form id="passwordForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <input type="password" id="confirmPassword" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">🔒 Update Password</button>
+                        <div class="success-message" id="passwordSuccess">
+                            ✅ Password changed successfully!
+                        </div>
+                        <div class="error-message" id="passwordError">
+                            ❌ Error changing password
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="form-group">
+                    <h3>System Information</h3>
+                    <div style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+                        <p><strong>Total Members:</strong> <span id="sysTotalMembers">0</span></p>
+                        <p><strong>Storage Used:</strong> <span id="storageUsed">0 KB</span></p>
+                        <p><strong>Session Started:</strong> <span id="sessionTime">-</span></p>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <h3>Danger Zone</h3>
+                    <div style="background: #fff5f5; padding: 20px; border-radius: 8px; border: 1px solid #fcc;">
+                        <p style="color: #e74c3c; margin-bottom: 15px;"><strong>⚠️ Warning:</strong> These actions are irreversible.</p>
+                        <button class="admin-btn clear-data" onclick="clearAllData()" style="width: 100%;">
+                            🗑️ Delete All Members Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // ADMIN AUTHENTICATION
+        // ============================================
+        
+        const DEFAULT_ADMIN = {
+            username: 'admin',
+            password: 'admin123',
+            name: 'CU Administrator'
+        };
+        
+        let adminCredentials = JSON.parse(localStorage.getItem('cu_admin_credentials')) || DEFAULT_ADMIN;
+        let currentSession = {
+            loggedIn: false,
+            loginTime: null,
+            username: null
+        };
+        
+        // Get members from localStorage (shared with registration form)
+        let members = JSON.parse(localStorage.getItem('cu_members')) || [];
+        
+        function checkExistingSession() {
+            const session = JSON.parse(localStorage.getItem('cu_admin_session'));
+            if (session && session.loggedIn) {
+                const sessionAge = Date.now() - new Date(session.loginTime).getTime();
+                if (sessionAge < 24 * 60 * 60 * 1000) {
+                    currentSession = session;
+                    showDashboard();
+                    return true;
+                }
+            }
+            return false;
+        }
+        
+        function login(username, password) {
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                currentSession = {
+                    loggedIn: true,
+                    loginTime: new Date().toISOString(),
+                    username: username
+                };
+                localStorage.setItem('cu_admin_session', JSON.stringify(currentSession));
+                showDashboard();
+                return true;
+            }
+            return false;
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                currentSession.loggedIn = false;
+                localStorage.removeItem('cu_admin_session');
+                document.getElementById('dashboardContainer').style.display = 'none';
+                document.getElementById('loginScreen').style.display = 'flex';
+            }
+        }
+        
+        function showDashboard() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboardContainer').style.display = 'block';
+            document.getElementById('adminName').textContent = adminCredentials.name;
+            updateDashboard();
+            updateSystemInfo();
+        }
+        
+        // ============================================
+        // DASHBOARD FUNCTIONS
+        // ============================================
+        
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            if (tabName === 'dashboard' || tabName === 'members') {
+                updateDashboard();
+            }
+        }
+        
+        function updateDashboard() {
+            members = JSON.parse(localStorage.getItem('cu_members')) || [];
+            
+            // Update counts
+            document.getElementById('totalMembers').textContent = members.length;
+            document.getElementById('sysTotalMembers').textContent = members.length;
+            
+            // Gender counts
+            const maleCount = members.filter(m => m.gender === 'Male').length;
+            const femaleCount = members.filter(m => m.gender === 'Female').length;
+            document.getElementById('maleMembers').textContent = maleCount;
+            document.getElementById('femaleMembers').textContent = femaleCount;
+            
+            // Year counts
+            document.getElementById('year1').textContent = members.filter(m => m.yearOfStudy === '1').length;
+            document.getElementById('year2').textContent = members.filter(m => m.yearOfStudy === '2').length;
+            document.getElementById('year3').textContent = members.filter(m => m.yearOfStudy === '3').length;
+            document.getElementById('year4').textContent = members.filter(m => m.yearOfStudy === '4').length;
+            document.getElementById('year5').textContent = members.filter(m => m.yearOfStudy === '5').length;
+            
+            // Department counts
+            document.getElementById('activeDepartments').textContent = [...new Set(members.map(m => m.department))].length;
+            document.getElementById('swem').textContent = members.filter(m => m.department === 'SWEM').length;
+            document.getElementById('choir').textContent = members.filter(m => m.department === 'Choir').length;
+            document.getElementById('ict').textContent = members.filter(m => m.department === 'ICT').length;
+            document.getElementById('intercessory').textContent = members.filter(m => m.department === 'Intercessory').length;
+            document.getElementById('discipleship').textContent = members.filter(m => m.department === 'Discipleship').length;
+            document.getElementById('music').textContent = members.filter(m => m.department === 'Music').length;
+            document.getElementById('mission').textContent = members.filter(m => m.department === 'Mission').length;
+            document.getElementById('offCampus').textContent = members.filter(m => m.department === 'Off-Campus').length;
+            
+            // Update charts and table
+            updateCharts();
+            updateMembersTable();
+            
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
+        }
+        
+        function updateCharts() {
+            // Gender Chart
+            const genderChart = document.getElementById('genderChart');
+            genderChart.innerHTML = '';
+            
+            const maleCount = members.filter(m => m.gender === 'Male').length;
+            const femaleCount = members.filter(m => m.gender === 'Female').length;
+            const otherCount = members.filter(m => m.gender === 'Other').length;
+            const maxGender = Math.max(maleCount, femaleCount, otherCount) || 1;
+            
+            createBar(genderChart, 'Male', maleCount, maxGender);
+            createBar(genderChart, 'Female', femaleCount, maxGender);
+            createBar(genderChart, 'Other', otherCount, maxGender);
+            
+            // Department Chart (Top 5)
+            const deptChart = document.getElementById('deptChart');
+            deptChart.innerHTML = '';
+            
+            const deptCounts = {
+                'SWEM': members.filter(m => m.department === 'SWEM').length,
+                'Choir': members.filter(m => m.department === 'Choir').length,
+                'ICT': members.filter(m => m.department === 'ICT').length,
+                'Intercessory': members.filter(m => m.department === 'Intercessory').length,
+                'Discipleship': members.filter(m => m.department === 'Discipleship').length,
+                'Music': members.filter(m => m.department === 'Music').length,
+                'Mission': members.filter(m => m.department === 'Mission').length,
+                'Off-Campus': members.filter(m => m.department === 'Off-Campus').length
+            };
+            
+            const sortedDepts = Object.entries(deptCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5);
+            
+            const maxDept = sortedDepts.length ? Math.max(...sortedDepts.map(d => d[1])) : 1;
+            
+            sortedDepts.forEach(([dept, count]) => {
+                createBar(deptChart, dept, count, maxDept, '150px');
+            });
+            
+            // Year Chart
+            const yearChart = document.getElementById('yearChart');
+            yearChart.innerHTML = '';
+            
+            const yearCounts = {};
+            for (let i = 1; i <= 5; i++) {
+                yearCounts[`Year ${i}`] = members.filter(m => m.yearOfStudy === i.toString()).length;
+            }
+            
+            const maxYear = Math.max(...Object.values(yearCounts)) || 1;
+            
+            for (const [year, count] of Object.entries(yearCounts)) {
+                createBar(yearChart, year, count, maxYear, '100px');
+            }
+        }
+        
+        function createBar(container, label, count, maxValue, labelWidth = '120px') {
+            const widthPercentage = (count / maxValue) * 90;
+            
+            const barContainer = document.createElement('div');
+            barContainer.style.position = 'relative';
+            barContainer.style.height = '40px';
+            barContainer.style.marginBottom = '10px';
+            
+            const barLabel = document.createElement('div');
+            barLabel.className = 'bar-label';
+            barLabel.textContent = `${label} (${count})`;
+            barLabel.style.width = labelWidth;
+            
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            bar.style.width = `${widthPercentage}%`;
+            bar.style.height = '30px';
+            bar.style.marginLeft = labelWidth;
+            
+            barContainer.appendChild(barLabel);
+            barContainer.appendChild(bar);
+            container.appendChild(barContainer);
+        }
+        
+        function updateMembersTable() {
+            const tbody = document.getElementById('membersList');
+            tbody.innerHTML = '';
+            
+            if (members.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 30px;">No members registered yet.</td></tr>';
+                return;
+            }
+            
+            members.sort((a, b) => new Date(b.registrationDate) - new Date(a.registrationDate))
+                .forEach((member, index) => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td><strong>${member.fullName}</strong></td>
+                        <td>${member.gender}</td>
+                        <td>${member.department}</td>
+                        <td>${member.course}</td>
+                        <td>Year ${member.yearOfStudy}</td>
+                        <td>${member.phone}</td>
+                        <td>${member.email}</td>
+                        <td>${member.completionYear}</td>
+                        <td>${new Date(member.registrationDate).toLocaleDateString()}</td>
+                    `;
+                });
+        }
+        
+        function exportData() {
+            if (members.length === 0) {
+                alert('No data to export!');
+                return;
+            }
+            
+            let csv = "Name,Gender,Department,Course,Year,Phone,Email,Completion Year,Registration Date\n";
+            
+            members.forEach(m => {
+                csv += `"${m.fullName}",${m.gender},${m.department},"${m.course}",Year ${m.yearOfStudy},${m.phone},${m.email},${m.completionYear},"${new Date(m.registrationDate).toLocaleDateString()}"\n`;
+            });
+            
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv);
+            link.download = `CU_Members_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            alert('Data exported successfully!');
+        }
+        
+        function clearAllData() {
+            if (confirm('⚠️ WARNING: This will delete ALL member data!\n\nAre you sure?')) {
+                localStorage.removeItem('cu_members');
+                members = [];
+                updateDashboard();
+                alert('All data has been cleared.');
+            }
+        }
+        
+        function backupData() {
+            const backup = {
+                date: new Date().toISOString(),
+                totalMembers: members.length,
+                members: members
+            };
+            
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `CU_Backup_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            alert('Backup created successfully!');
+        }
+        
+        function refreshData() {
+            members = JSON.parse(localStorage.getItem('cu_members')) || [];
+            updateDashboard();
+            alert('Data refreshed!');
+        }
+        
+        function printReport() {
+            window.print();
+        }
+        
+        function updateSystemInfo() {
+            const size = new Blob([JSON.stringify(members)]).size;
+            document.getElementById('storageUsed').textContent = (size / 1024).toFixed(2) + ' KB';
+            
+            if (currentSession.loginTime) {
+                const loginTime = new Date(currentSession.loginTime);
+                const duration = Math.floor((Date.now() - loginTime.getTime()) / 60000);
+                document.getElementById('sessionTime').textContent = `${loginTime.toLocaleTimeString()} (${duration} min)`;
+            }
+        }
+        
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!checkExistingSession()) {
+                document.getElementById('loginScreen').style.display = 'flex';
+                document.getElementById('dashboardContainer').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (login(username, password)) {
+                document.getElementById('loginError').style.display = 'none';
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        });
+        
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            
+            if (current !== adminCredentials.password) {
+                document.getElementById('passwordError').textContent = 'Current password is incorrect';
+                document.getElementById('passwordError').style.display = 'block';
+                return;
+            }
+            
+            if (newPass.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+                document.getElementById('passwordError').style.display = 'block';
+                return;
+            }
+            
+            if (newPass !== confirm) {
+                document.getElementById('passwordError').textContent = 'Passwords do not match';
+                document.getElementById('passwordError').style.display = 'block';
+                return;
+            }
+            
+            adminCredentials.password = newPass;
+            localStorage.setItem('cu_admin_credentials', JSON.stringify(adminCredentials));
+            
+            document.getElementById('passwordSuccess').style.display = 'block';
+            document.getElementById('passwordError').style.display = 'none';
+            this.reset();
+            
+            setTimeout(() => {
+                document.getElementById('passwordSuccess').style.display = 'none';
+            }, 3000);
+        });
+        
+        // Auto logout after 30 minutes
+        let inactivityTimer;
+        function resetTimer() {
+            clearTimeout(inactivityTimer);
+            inactivityTimer = setTimeout(() => {
+                if (currentSession.loggedIn) {
+                    alert('Session expired due to inactivity.');
+                    logout();
+                }
+            }, 30 * 60 * 1000);
+        }
+        
+        document.addEventListener('mousemove', resetTimer);
+        document.addEventListener('keypress', resetTimer);
+        resetTimer();
+    </script>
+</body>
+</html>

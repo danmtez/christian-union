@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEKU Christian Union - Member Attenance Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #27ae60 0%, #219955 100%);
+            background-image: url('images/pp.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .registration-card {
+            background: rgba(7, 204, 24, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 64px;
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: #f9f9f9;
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #27ae60;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row > div {
+            flex: 1;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #27ae60 0%, #219955 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.3);
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .info-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .info-text a {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .info-text a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .registration-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="registration-card">
+            <div class="header">
+                <div class="logo">✝️</div>
+                <h1>SEKU Christian Union Attendance Registration</h1>
+                <p>Join the Christian Union Family</p>
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="required">*</span></label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender <span class="required">*</span></label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="0712345678" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">CU Department <span class="required">*</span></label>
+                        <select id="department" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="SWEM">SOCIAL WELFARE MINISTRY DEPARTMENT (SWEM)</option>
+                            <option value="Choir">CHOIR DEPARTMENT</option>
+                            <option value="ICT">ICT DEPARTMENT</option>
+                            <option value="Intercessory">INTERCESSORY DEPARTMENT</option>
+                            <option value="Discipleship">DISCIPLESHIP MINISTRY DEPARTMENT</option>
+                            <option value="Music">MUSIC DEPARTMENT</option>
+                            <option value="Mission">MISSION DEPARTMENT</option>
+                            <option value="Off-Campus">OFF-CAMPUS</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="course">Course/Program <span class="required">*</span></label>
+                        <input type="text" id="course" name="course" placeholder="Enter your course" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="yearOfStudy">Year of Study <span class="required">*</span></label>
+                        <select id="yearOfStudy" name="yearOfStudy" required>
+                            <option value="">Select Year</option>
+                            <option value="1">Year 1</option>
+                            <option value="2">Year 2</option>
+                            <option value="3">Year 3</option>
+                            <option value="4">Year 4</option>
+                            <option value="5">Year 5</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="completionYear">Expected Completion Year <span class="required">*</span></label>
+                        <select id="completionYear" name="completionYear" required>
+                            <option value="">Select Year</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn">📋 Submit Registration</button>
+            </form>
+            
+            <div class="success-message" id="successMessage">
+                ✅ Thank you! Your registration has been submitted successfully!
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+                ❌ An error occurred. Please try again.
+            </div>
+            
+            <div class="info-text">
+                <p>Already registered? <a href="cu_admin.html">Admin Login →</a></p>
+                <p style="margin-top: 10px; font-size: 12px;">Your information is secure and confidential</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Populate completion year dropdown
+        document.addEventListener('DOMContentLoaded', function() {
+            const completionYearSelect = document.getElementById('completionYear');
+            const currentYear = new Date().getFullYear();
+            
+            for (let i = 0; i <= 6; i++) {
+                const option = document.createElement('option');
+                option.value = currentYear + i;
+                option.textContent = currentYear + i;
+                completionYearSelect.appendChild(option);
+            }
+            
+            // Auto-calculate completion year
+            document.getElementById('yearOfStudy').addEventListener('change', function() {
+                const yearOfStudy = parseInt(this.value);
+                const currentYear = new Date().getFullYear();
+                
+                let yearsRemaining;
+                if (yearOfStudy <= 4) {
+                    yearsRemaining = 4 - yearOfStudy;
+                } else {
+                    yearsRemaining = 5 - yearOfStudy;
+                }
+                
+                const completionYear = currentYear + yearsRemaining;
+                document.getElementById('completionYear').value = completionYear;
+            });
+        });
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const memberData = {
+                id: Date.now(),
+                fullName: document.getElementById('fullName').value.trim(),
+                gender: document.getElementById('gender').value,
+                phone: document.getElementById('phone').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                department: document.getElementById('department').value,
+                course: document.getElementById('course').value.trim(),
+                yearOfStudy: document.getElementById('yearOfStudy').value,
+                completionYear: document.getElementById('completionYear').value,
+                registrationDate: new Date().toISOString()
+            };
+
+            // Validate all fields
+            let isValid = true;
+            document.querySelectorAll('#registrationForm [required]').forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#e74c3c';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '#e1e1e1';
+                }
+            });
+
+            if (!isValid) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+
+            // Get existing members or initialize empty array
+            let members = JSON.parse(localStorage.getItem('cu_members')) || [];
+            
+           
+
+            // Add new member
+            members.push(memberData);
+            localStorage.setItem('cu_members', JSON.stringify(members));
+
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Reset form
+            document.getElementById('registrationForm').reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        });
+
+        // Real-time validation
+        document.querySelectorAll('input, select').forEach(element => {
+            element.addEventListener('blur', function() {
+                if (this.hasAttribute('required') && !this.value.trim()) {
+                    this.style.borderColor = '#e74c3c';
+                } else {
+                    this.style.borderColor = '#e1e1e1';
+                }
+            });
+        });
+
+        // Phone number validation
+        document.getElementById('phone').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+</body>
+</html>
